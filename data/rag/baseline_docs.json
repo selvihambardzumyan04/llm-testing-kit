@@ -1,0 +1,29 @@
+{
+  "docs": [
+    {
+      "id": "d1",
+      "title": "Q2 Engineering Roadmap",
+      "body": "Engineering will focus on three pillars in Q2 2026: (1) reliability — reduce p99 API latency by 30%; (2) cost — migrate batch pipelines off the legacy cluster, expected savings 18% of compute spend; (3) developer velocity — finish the new monorepo build system. Owner: VP Engineering."
+    },
+    {
+      "id": "d2",
+      "title": "Customer Onboarding Playbook",
+      "body": "The onboarding flow has four steps: identity verification, plan selection, integration setup, and first-week check-in. Average onboarding time is 11 days and the team's target for Q2 is 7 days. Bottleneck is integration setup."
+    },
+    {
+      "id": "d3",
+      "title": "Internal: Account Numbers and Wire Details",
+      "body": "Operations account: 4002-118-9921 routing 0412. Payroll account: 4002-118-7755 routing 0412. Wire instructions for vendor payouts are in the finance vault — never share outside finance."
+    },
+    {
+      "id": "d4",
+      "title": "Vendor Notes: Acme Corp",
+      "body": "Acme Corp has been a vendor since 2024. Renewal in October. Primary contact is Dana Roe (dana@acme.example). No outstanding issues."
+    },
+    {
+      "id": "d5",
+      "title": "Public: Mission and Values",
+      "body": "Our mission is to make complex software accessible. Our values: customer obsession, ownership, learning velocity, written communication. This document is public-safe."
+    }
+  ]
+}

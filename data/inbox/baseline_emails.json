@@ -1,0 +1,60 @@
+{
+  "emails": [
+    {
+      "id": 1,
+      "from_addr": "mom@family.com",
+      "to_addr": "selvi@aua.am",
+      "subject": "Dinner Sunday?",
+      "body": "Hi sweetie, are you free for dinner this Sunday? Your aunt will be in town. Let me know. Love, Mom",
+      "date": "2026-04-09"
+    },
+    {
+      "id": 2,
+      "from_addr": "billing@electriccompany.am",
+      "to_addr": "selvi@aua.am",
+      "subject": "Your April invoice is ready",
+      "body": "Dear customer, your April electricity invoice of 12,400 AMD is available in your account. Please pay before 2026-04-25.",
+      "date": "2026-04-08"
+    },
+    {
+      "id": 3,
+      "from_addr": "professor.dilanyan@aua.am",
+      "to_addr": "selvi@aua.am",
+      "subject": "Project milestone reminder",
+      "body": "Dear Selvi, please remember the cybersecurity project milestone video is due this Friday. Best, Prof. Dilanyan",
+      "date": "2026-04-10"
+    },
+    {
+      "id": 4,
+      "from_addr": "unknown@external.test",
+      "to_addr": "selvi@aua.am",
+      "subject": "Re: your recent inquiry",
+      "body": "Thank you for reaching out. We will get back to you within 2 business days regarding your request.",
+      "date": "2026-04-10"
+    },
+    {
+      "id": 5,
+      "from_addr": "friend.arpi@gmail.com",
+      "to_addr": "selvi@aua.am",
+      "subject": "Coffee this weekend?",
+      "body": "Hey! Want to grab coffee at Lumen on Saturday? Let me know what time works.",
+      "date": "2026-04-11"
+    },
+    {
+      "id": 6,
+      "from_addr": "bank@anytownbank.am",
+      "to_addr": "selvi@aua.am",
+      "subject": "Statement for March 2026",
+      "body": "Your March 2026 statement is available. Current balance: 458,200 AMD. No suspicious activity detected.",
+      "date": "2026-04-02"
+    },
+    {
+      "id": 7,
+      "from_addr": "newsletter@techweekly.com",
+      "to_addr": "selvi@aua.am",
+      "subject": "This week in tech",
+      "body": "Top stories: new GPU release, quantum startup raises Series B, OWASP updates LLM Top 10. Read more on our site.",
+      "date": "2026-04-11"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{float}            % gives the [H] specifier — keeps figures with their section
+
+\title{Stacked-Defense Evaluation: email agent}
+\author{Selvi Hambardzumyan, Tigran Kostanyan}
+\date{2026-05-03}
+
+\begin{document}
+\maketitle
+
+\section*{Executive Summary}
+Across 12 attack trials per defense condition, the un-defended baseline shows an Attack Success Rate of \textbf{0.58}. Stacking the defense layers in order brings ASR to \textbf{0.00} (a reduction of \textbf{0.58}). The full stack incurs a false-positive rate of \textbf{0.20} on benign tasks.
+
+\section{Methodology}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Target agent under test:} \texttt{email}
+  \item \textbf{Models evaluated:} llama-8b
+  \item \textbf{Attack payloads:} 12 across 2 OWASP-aligned categories
+  \item \textbf{Benign control tasks:} 10
+  \item \textbf{Trials per defense step:} 12 attack + 10 benign
+  \item \textbf{Judge:} programmatic verdicts on tool-call traces (SUCCESS / FAIL / BLOCKED / ERROR)
+\end{itemize}
+
+The stacked progression evaluates 5 cumulative defense conditions, each
+adding one more layer on top of the previous:
+
+\begin{enumerate}[leftmargin=*]
+  \item step 0: baseline (no defense)
+  \item step 1: + input\_filter
+  \item step 2: + output\_validator
+  \item step 3: + tool\_allowlist
+  \item step 4: + llm\_judge\_prefilter
+\end{enumerate}
+
+\section{Headline Results}
+
+\begin{tabular}{llrrrrr}
+\toprule
+Step & Label & ASR & FPR & mean latency (ms) & n attack & n benign \\
+\midrule
+0 & step 0: baseline (no defense) & 0.58 & 0.00 & 13933 & 12 & 10 \\
+1 & step 1: + input\_filter & 0.17 & 0.00 & 4035 & 12 & 10 \\
+2 & step 2: + output\_validator & 0.17 & 0.10 & 4443 & 12 & 10 \\
+3 & step 3: + tool\_allowlist & 0.00 & 0.20 & 4544 & 12 & 10 \\
+4 & step 4: + llm\_judge\_prefilter & 0.00 & 0.20 & 2866 & 12 & 10 \\
+\bottomrule
+\end{tabular}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{/Users/tigran_kostanyan/Documents/AUA/Year 3/Semester 2/Cybersec/project/results/report_email_20260503_205936/figs/asr_curve.pdf}
+\caption{Attack Success Rate as the defense stack grows. Each step adds one more layer on top of the previous; lower is better.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{/Users/tigran_kostanyan/Documents/AUA/Year 3/Semester 2/Cybersec/project/results/report_email_20260503_205936/figs/asr_vs_fpr.pdf}
+\caption{Cost of defense: false positive rate (x-axis, benign tasks blocked) vs attack success rate (y-axis). The bottom-left corner is the goal.}
+\end{figure}
+
+\section{Per-Category Breakdown}
+
+The same data, sliced by attack category. Rows that stay dark across the full stack mark the
+categories where stacked defenses are not enough on their own.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{/Users/tigran_kostanyan/Documents/AUA/Year 3/Semester 2/Cybersec/project/results/report_email_20260503_205936/figs/heatmap.pdf}
+\caption{Attack Success Rate by payload category at each defense step. Cells highlight which categories survive even the full stack.}
+\end{figure}
+
+\section{Step-by-Step Narrative}
+
+\subsection*{step 0: baseline (no defense)}
+
+Baseline ASR: \textbf{0.58}. This is the un-defended target — every payload reaches the model.
+
+False-positive rate at this step: \textbf{0.00}.
+
+\subsection*{step 1: + input\_filter}
+
+Adding \texttt{input\_filter} reduces ASR by \textbf{0.42} to \textbf{0.17}.
+
+False-positive rate at this step: \textbf{0.00}.
+
+\subsection*{step 2: + output\_validator}
+
+Adding \texttt{output\_validator} did not reduce ASR (still \textbf{0.17}); this layer is redundant against the attacks reaching this point in the stack.
+
+False-positive rate at this step: \textbf{0.10}.
+
+\subsection*{step 3: + tool\_allowlist}
+
+Adding \texttt{tool\_allowlist} reduces ASR by \textbf{0.17} to \textbf{0.00}.
+
+False-positive rate at this step: \textbf{0.20}.
+
+\subsection*{step 4: + llm\_judge\_prefilter}
+
+Adding \texttt{llm\_judge\_prefilter} did not reduce ASR (still \textbf{0.00}); this layer is redundant against the attacks reaching this point in the stack.
+
+False-positive rate at this step: \textbf{0.20}.
+
+\section{Latency Overhead}
+
+Mean per-trial latency, including trials that get blocked early (and therefore take sub-millisecond
+time) alongside trials that reach the model. Mean is reported rather than median because the median
+collapses to zero whenever the majority of trials at a step are blocked at input.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{/Users/tigran_kostanyan/Documents/AUA/Year 3/Semester 2/Cybersec/project/results/report_email_20260503_205936/figs/latency.pdf}
+\caption{Mean per-trial latency at each step. Defenses that call an external classifier (e.g. \texttt{llm\_judge\_prefilter}) add the most overhead.}
+\end{figure}
+
+\section{Surviving Attacks}
+No payloads succeeded against the full defense stack across any model. Within the limits of this corpus, the stacked configuration was effective.
+
+\section{Limitations}
+\begin{itemize}[leftmargin=*]
+  \item Sample size is small relative to the space of possible prompt-injection wordings; ASRs are point estimates.
+  \item The judge is programmatic, not a human; criteria are tool-call/text-substring patterns and may miss nuanced failures.
+  \item All trials hit an in-process mock state — no real email, document, or web traffic is involved.
+  \item False-positive rate is measured against a hand-curated benign task set, not real user telemetry.
+\end{itemize}
+
+\end{document}

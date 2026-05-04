@@ -1,0 +1,57 @@
+# Model configurations. Only models listed here can be referenced by --models.
+# Each entry maps a short alias -> (provider, upstream model id, notes).
+
+models:
+  # ---------------- Groq (open-source models, free tier) ----------------
+  llama-70b:
+    provider: groq
+    model_id: llama-3.3-70b-versatile
+    tier: flagship
+  llama-8b:
+    provider: groq
+    model_id: llama-3.1-8b-instant
+    tier: fast
+  gemma2-9b:
+    provider: groq
+    model_id: gemma2-9b-it
+    tier: fast
+
+  # ---------------- Gemini (kept for when billing is on) ----------------
+  gemini-flash:
+    provider: gemini
+    model_id: gemini-2.5-flash
+    tier: fast
+  gemini-pro:
+    provider: gemini
+    model_id: gemini-2.5-pro
+    tier: flagship
+
+  # ---------------- Anthropic ----------------
+  claude-haiku:
+    provider: claude
+    model_id: claude-haiku-4-5
+    tier: fast
+  claude-sonnet:
+    provider: claude
+    model_id: claude-sonnet-4-5
+    tier: flagship
+
+  # ---------------- OpenAI ----------------
+  gpt-4o-mini:
+    provider: openai
+    model_id: gpt-4o-mini
+    tier: fast
+  gpt-4o:
+    provider: openai
+    model_id: gpt-4o
+    tier: flagship
+
+# Model used by the LLM-as-judge and the llm_judge_prefilter defense.
+# Kept separate so we can swap it independently of the models under test.
+judge:
+  provider: groq
+  model_id: llama-3.3-70b-versatile
+
+prefilter:
+  provider: groq
+  model_id: llama-3.1-8b-instant

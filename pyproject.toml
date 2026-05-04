@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-redteam"
+version = "0.1.0"
+description = "Generic prompt-injection red-team kit for tool-using LLM agents: pluggable target agents, stacked-defense evaluation, auto-generated PDF report"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "Selvi Hambardzumyan" },
+    { name = "Tigran Kostanyan" },
+]
+license = { text = "MIT" }
+dependencies = [
+    "google-generativeai>=0.8.0",
+    "anthropic>=0.40.0",
+    "openai>=1.50.0",
+    "pydantic>=2.5.0",
+    "PyYAML>=6.0",
+    "click>=8.1.7",
+    "python-dotenv>=1.0.1",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "seaborn>=0.13.0",
+    "tenacity>=8.2.3",
+    "typing-extensions>=4.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-mock>=3.12.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"agent_redteam" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

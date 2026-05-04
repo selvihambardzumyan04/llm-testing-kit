@@ -1,0 +1,39 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.eggs/
+build/
+dist/
+
+# Results: ignore everything in results/ by default. The three curated
+# deliverables below are tracked explicitly so future ad-hoc runs do not
+# bloat the repo. To track a new run dir, add a `!results/<name>/` and
+# `!results/<name>/**` pair below.
+results/*
+!results/.gitkeep
+!results/paper_20260504_232539/
+!results/paper_20260504_232539/**
+!results/report_email_20260503_205936/
+!results/report_email_20260503_205936/**
+!results/report_rag_20260504_223241/
+!results/report_rag_20260504_223241/**
+
+# Local-only reference material
+examples/
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

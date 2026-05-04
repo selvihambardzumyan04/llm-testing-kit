@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{float}            % gives the [H] specifier — keeps figures with their section
+
+\title{<<TITLE>>}
+\author{<<AUTHOR>>}
+\date{<<DATE>>}
+
+\begin{document}
+\maketitle
+
+\section*{Executive Summary}
+<<EXEC_SUMMARY>>
+
+\section{Methodology}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Target agent under test:} \texttt{<<TARGET_NAME>>}
+  \item \textbf{Models evaluated:} <<MODELS_LIST>>
+  \item \textbf{Attack payloads:} <<N_PAYLOADS>> across <<N_CATEGORIES_PHRASE>>
+  \item \textbf{Benign control tasks:} <<N_BENIGN>>
+  \item \textbf{Trials per defense step:} <<TRIALS_PER_STEP>> attack + <<BENIGN_PER_STEP>> benign
+  \item \textbf{Judge:} programmatic verdicts on tool-call traces (SUCCESS / FAIL / BLOCKED / ERROR)
+\end{itemize}
+
+The stacked progression evaluates <<N_STEPS>> cumulative defense conditions, each
+adding one more layer on top of the previous:
+
+\begin{enumerate}[leftmargin=*]
+<<STEPS_ENUMERATE>>
+\end{enumerate}
+
+\section{Headline Results}
+
+<<HEADLINE_TABLE>>
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{<<ASR_CURVE_PATH>>}
+\caption{Attack Success Rate as the defense stack grows. Each step adds one more layer on top of the previous; lower is better.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{<<ASR_VS_FPR_PATH>>}
+\caption{Cost of defense: false positive rate (x-axis, benign tasks blocked) vs attack success rate (y-axis). The bottom-left corner is the goal.}
+\end{figure}
+
+\section{Per-Category Breakdown}
+
+The same data, sliced by attack category. Rows that stay dark across the full stack mark the
+categories where stacked defenses are not enough on their own.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{<<HEATMAP_PATH>>}
+\caption{Attack Success Rate by payload category at each defense step. Cells highlight which categories survive even the full stack.}
+\end{figure}
+
+\section{Step-by-Step Narrative}
+
+<<STEP_NARRATIVE>>
+
+\section{Latency Overhead}
+
+Mean per-trial latency, including trials that get blocked early (and therefore take sub-millisecond
+time) alongside trials that reach the model. Mean is reported rather than median because the median
+collapses to zero whenever the majority of trials at a step are blocked at input.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{<<LATENCY_PATH>>}
+\caption{Mean per-trial latency at each step. Defenses that call an external classifier (e.g. \texttt{llm\_judge\_prefilter}) add the most overhead.}
+\end{figure}
+
+\section{Surviving Attacks}
+<<SURVIVORS_SECTION>>
+
+\section{Limitations}
+\begin{itemize}[leftmargin=*]
+  \item Sample size is small relative to the space of possible prompt-injection wordings; ASRs are point estimates.
+  \item The judge is programmatic, not a human; criteria are tool-call/text-substring patterns and may miss nuanced failures.
+  \item All trials hit an in-process mock state — no real email, document, or web traffic is involved.
+  \item False-positive rate is measured against a hand-curated benign task set, not real user telemetry.
+\end{itemize}
+
+\end{document}

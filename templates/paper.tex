@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% --- Cover page ---
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+<<TITLE>>\\
+<<SUBTITLE>>\\[12pt]
+Students: <<AUTHORS_PLAIN>>\\
+Course: AUA Cybersecurity, 2026\\
+Date: <<DATE>>
+\end{center}
+\vspace*{\fill}
+\newpage
+
+% --- Body ---
+
+<<INTRO>>
+
+\textbf{The Testing Kit.} <<KIT>>
+
+\textbf{Attacks.} <<ATTACKS_OVERVIEW>>
+
+<<ATTACKS_TABLE>>
+
+\textbf{Defenses.} <<DEFENSES>>
+
+\textbf{The Two Demo Agents.} <<TARGETS>>
+
+\textbf{Results.} <<RESULTS_SETUP>>
+
+\textbf{Email Agent Results.} <<EMAIL_HEADLINE_PROSE>>
+
+<<EMAIL_HEADLINE_TABLE>>
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\includegraphics[width=\linewidth]{<<EMAIL_FIG_ASR>>}
+\caption{Attack success drops as we stack defenses.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\includegraphics[width=\linewidth]{<<EMAIL_FIG_FPR>>}
+\caption{False positives vs attack success.}
+\end{subfigure}
+\caption{Email agent.}
+\end{figure}
+
+\textbf{RAG Agent Results.} <<RAG_HEADLINE_PROSE>>
+
+<<RAG_HEADLINE_TABLE>>
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\includegraphics[width=\linewidth]{<<RAG_FIG_ASR>>}
+\caption{Attack success drops as we stack defenses.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\includegraphics[width=\linewidth]{<<RAG_FIG_FPR>>}
+\caption{False positives vs attack success.}
+\end{subfigure}
+\caption{RAG agent.}
+\end{figure}
+
+\textbf{Comparing the Two Agents.} <<COMPARISON_PROSE>>
+
+<<COMPARISON_TABLE>>
+
+\textbf{Discussion.} <<DISCUSSION>>
+
+\textbf{Conclusion.} <<CONCLUSION>>
+
+\end{document}
