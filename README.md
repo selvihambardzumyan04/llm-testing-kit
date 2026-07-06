@@ -175,3 +175,8 @@ This repository contains **offensive prompt-injection payloads**. They are categ
 ## License
 
 MIT.
+
+## Acknowledgments
+
+This project was originally developed as a group project in collaboration with [@tkostanyan](https://github.com/tkostanyan) and 
+  [@selvihambardzumyan04](https://github.com/selvihambardzumyan04).
